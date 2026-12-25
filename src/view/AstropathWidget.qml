@@ -2,7 +2,7 @@
 // Notmuch service; clicking opens the cockpit popout. Theme and components inherited from DMS.
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 PluginComponent {
@@ -54,7 +54,7 @@ PluginComponent {
             implicitWidth: mailIcon.implicitWidth + Theme.spacingXS
             implicitHeight: mailIcon.implicitHeight
 
-            DankIcon {
+            DIcon {
                 id: mailIcon
                 anchors.centerIn: parent
                 name: "mail"

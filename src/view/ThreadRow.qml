@@ -1,9 +1,9 @@
-// One thread row in the cockpit list. DankListView delegate: `modelData` = a Thread object
+// One thread row in the cockpit list. DListView delegate: `modelData` = a Thread object
 // (parseSearch). Monogram avatar, read/unread distinction, tag chips (categories), flag,
 // time/counter in mono, keyboard highlight, action bar revealed BELOW.
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 import "../model/format.js" as Format
 
 StyledRect {
@@ -223,7 +223,7 @@ StyledRect {
                         }
                     }
 
-                    DankIcon {
+                    DIcon {
                         visible: row.thread.flagged
                         name: "flag"
                         size: Theme.fontSizeMedium
@@ -232,7 +232,7 @@ StyledRect {
 
                     // The attachment tag is in noiseTags, so it never reaches the chips.
                     // It still deserves an affordance, and the data is already here.
-                    DankIcon {
+                    DIcon {
                         visible: row.thread.tags && row.thread.tags.indexOf("attachment") !== -1
                         name: "attach_file"
                         size: Theme.fontSizeMedium
@@ -324,7 +324,7 @@ StyledRect {
                 }
 
                 // Inline retag editor: « +tag -tag » then Enter.
-                DankTextField {
+                DTextField {
                     id: retagField
                     visible: row.retagging
                     width: parent.width

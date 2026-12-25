@@ -1,7 +1,7 @@
 // Keyboard shortcut hint: a keycap + its action, for the cockpit footer.
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 
 Row {
     id: hint
