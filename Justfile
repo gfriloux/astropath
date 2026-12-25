@@ -45,7 +45,7 @@ test:
 run:
     #!/usr/bin/env bash
     set -euo pipefail
-    dir="${XDG_CONFIG_HOME:-$HOME/.config}/DankMaterialShell/plugins"
+    dir="${XDG_CONFIG_HOME:-$HOME/.config}/dms/plugins"
     mkdir -p "$dir"
     ln -sfn "$PWD" "$dir/Astropath"
     echo "Plugin linked → $dir/Astropath"

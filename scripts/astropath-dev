@@ -33,7 +33,7 @@ export XDG_CONFIG_HOME="$root/config"
 export XDG_CACHE_HOME="$root/cache"
 export XDG_STATE_HOME="$root/state"
 
-plugindir="$XDG_CONFIG_HOME/DankMaterialShell/plugins/Astropath"
+plugindir="$XDG_CONFIG_HOME/dms/plugins/Astropath"
 mkdir -p "$plugindir"
 
 # plugin.json derived from the worktree: only the name changes, the id stays "astropath".

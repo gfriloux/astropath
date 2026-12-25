@@ -79,7 +79,7 @@ system below down to the pixel, reusing DankMaterialShell's Material 3 component
 ### Implementation
 
 astropath is a **DankMaterialShell plugin** (`plugin.json` at the root + `src/`),
-installed into `~/.config/DankMaterialShell/plugins/Astropath/`. It inherits DMS's theme
+installed into `~/.config/dms/plugins/Astropath/`. It inherits DMS's theme
 (Catppuccin Mocha) and Material 3 components.
 
 - `query` → `src/query/queries.js`: notmuch argv builders (search/count/show/tag),

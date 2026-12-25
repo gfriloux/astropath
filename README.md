@@ -66,7 +66,7 @@ imports = [ inputs.astropath.homeModules.default ];
 programs.astropath.enable = true;
 ```
 
-The module installs the plugin into `~/.config/DankMaterialShell/plugins/Astropath/`;
+The module installs the plugin into `~/.config/dms/plugins/Astropath/`;
 you still have to **enable it in DMS** (Settings → Plugins → Astropath) and configure the
 reading client and smart folders in its settings.
 
