@@ -51,10 +51,11 @@ it once (other screen/edge), which persists in its config.
 
 ## Installation
 
-astropath is a **DankMaterialShell plugin**, and needs **DMS ≥ 1.5.0**. That floor is the
-`startupCheck` mechanism, which is how the plugin reports an unusable `notmuch` when you
-enable it rather than failing obscurely later; it landed in DMS 1.5.0. `plugin.json`
-declares the requirement as `requires_dms`, so DMS enforces it for you.
+astropath is a **DankMaterialShell plugin**, and needs **DMS ≥ 2.2.0**. That floor is
+`Theme.reduceMotion`, the motion setting the widget follows for its fades and its pulsing
+unread dot; it landed in DMS 2.2.0, replacing the animation-speed enum older versions of
+the widget read. `plugin.json` declares the requirement as `requires_dms`, so DMS
+enforces it for you.
 
 Via the home-manager module:
 

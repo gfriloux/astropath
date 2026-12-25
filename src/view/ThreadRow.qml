@@ -37,19 +37,19 @@ StyledRect {
     radius: Theme.cornerRadius
     color: active ? Theme.primarySelected : (rowHover.hovered ? Theme.surfaceContainerHigh : "transparent")
 
-    // Smooth background transition between rest / hover / selection (neutralized when None).
+    // Smooth background transition between rest / hover / selection (neutralized under reduced motion).
     Behavior on color {
-        enabled: Theme.currentAnimationSpeed !== SettingsData.AnimationSpeed.None
+        enabled: !Theme.reduceMotion
         ColorAnimation {
             duration: Theme.shortDuration
             easing.type: Theme.standardEasing
         }
     }
 
-    // Staggered fade-in (disabled when animations = None).
+    // Staggered fade-in (disabled under reduced motion).
     opacity: 0
     Component.onCompleted: {
-        if (Theme.currentAnimationSpeed === SettingsData.AnimationSpeed.None) {
+        if (Theme.reduceMotion) {
             opacity = 1;
             return;
         }
@@ -255,14 +255,14 @@ StyledRect {
             opacity: shown ? 1 : 0
 
             Behavior on implicitHeight {
-                enabled: Theme.currentAnimationSpeed !== SettingsData.AnimationSpeed.None
+                enabled: !Theme.reduceMotion
                 NumberAnimation {
                     duration: Theme.shortDuration
                     easing.type: Theme.standardEasing
                 }
             }
             Behavior on opacity {
-                enabled: Theme.currentAnimationSpeed !== SettingsData.AnimationSpeed.None
+                enabled: !Theme.reduceMotion
                 NumberAnimation {
                     duration: Theme.shortDuration
                     easing.type: Theme.standardEasing
@@ -359,7 +359,7 @@ StyledRect {
         opacity: (row.active || rowHover.hovered || last) ? 0 : 1
 
         Behavior on opacity {
-            enabled: Theme.currentAnimationSpeed !== SettingsData.AnimationSpeed.None
+            enabled: !Theme.reduceMotion
             NumberAnimation {
                 duration: Theme.shortDuration
                 easing.type: Theme.standardEasing
