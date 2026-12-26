@@ -146,7 +146,8 @@ the plan: the date, which boxes were exercised, and which were not and why.
 **Worktrees and the dev bar.** A plan executes in an isolated worktree.
 `just dev-bar` takes the repository root as an argument and symlinks `src/` live, so it
 works from any worktree — but its isolated state root
-(`~/.local/state/astropath-dev`) is single, so **one dev bar at a time**. `just reload`
+(`~/.local/state/astropath-dev`) is single, so **one dev bar at a time**. Since DMS 2.2
+it also cannot run beside the daily bar: stop `dms.service` for the duration. `just reload`
 purges the qmlcache; toggling the plugin alone is not enough.
 
 ## 8. Toolchain, language, scratch

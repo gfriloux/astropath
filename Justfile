@@ -52,7 +52,8 @@ run:
     echo "Enable 'Astropath' in DMS (Settings → Plugins). After each change: just reload."
 
 # Starts an *isolated* DMS instance (dedicated config/cache) loading the worktree as the
-# « Astropath (dev) » plugin. Tests the in-progress version without touching the daily DMS.
+# « Astropath (dev) » plugin. Tests the in-progress version without touching the daily DMS's
+# config. DMS 2.2 runs one instance per session: stop dms.service first.
 dev-bar:
     @scripts/astropath-dev "{{justfile_directory()}}"
 
