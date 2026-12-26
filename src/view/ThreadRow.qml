@@ -1,9 +1,9 @@
-// One thread row in the cockpit list. DankListView delegate: `modelData` = a Thread object
+// One thread row in the cockpit list. DListView delegate: `modelData` = a Thread object
 // (parseSearch). Monogram avatar, read/unread distinction, tag chips (categories), flag,
 // time/counter in mono, keyboard highlight, action bar revealed BELOW.
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 import "../model/format.js" as Format
 
 StyledRect {
@@ -37,19 +37,19 @@ StyledRect {
     radius: Theme.cornerRadius
     color: active ? Theme.primarySelected : (rowHover.hovered ? Theme.surfaceContainerHigh : "transparent")
 
-    // Smooth background transition between rest / hover / selection (neutralized when None).
+    // Smooth background transition between rest / hover / selection (neutralized under reduced motion).
     Behavior on color {
-        enabled: Theme.currentAnimationSpeed !== SettingsData.AnimationSpeed.None
+        enabled: !Theme.reduceMotion
         ColorAnimation {
             duration: Theme.shortDuration
             easing.type: Theme.standardEasing
         }
     }
 
-    // Staggered fade-in (disabled when animations = None).
+    // Staggered fade-in (disabled under reduced motion).
     opacity: 0
     Component.onCompleted: {
-        if (Theme.currentAnimationSpeed === SettingsData.AnimationSpeed.None) {
+        if (Theme.reduceMotion) {
             opacity = 1;
             return;
         }
@@ -223,7 +223,7 @@ StyledRect {
                         }
                     }
 
-                    DankIcon {
+                    DIcon {
                         visible: row.thread.flagged
                         name: "flag"
                         size: Theme.fontSizeMedium
@@ -232,7 +232,7 @@ StyledRect {
 
                     // The attachment tag is in noiseTags, so it never reaches the chips.
                     // It still deserves an affordance, and the data is already here.
-                    DankIcon {
+                    DIcon {
                         visible: row.thread.tags && row.thread.tags.indexOf("attachment") !== -1
                         name: "attach_file"
                         size: Theme.fontSizeMedium
@@ -255,14 +255,14 @@ StyledRect {
             opacity: shown ? 1 : 0
 
             Behavior on implicitHeight {
-                enabled: Theme.currentAnimationSpeed !== SettingsData.AnimationSpeed.None
+                enabled: !Theme.reduceMotion
                 NumberAnimation {
                     duration: Theme.shortDuration
                     easing.type: Theme.standardEasing
                 }
             }
             Behavior on opacity {
-                enabled: Theme.currentAnimationSpeed !== SettingsData.AnimationSpeed.None
+                enabled: !Theme.reduceMotion
                 NumberAnimation {
                     duration: Theme.shortDuration
                     easing.type: Theme.standardEasing
@@ -324,7 +324,7 @@ StyledRect {
                 }
 
                 // Inline retag editor: « +tag -tag » then Enter.
-                DankTextField {
+                DTextField {
                     id: retagField
                     visible: row.retagging
                     width: parent.width
@@ -359,7 +359,7 @@ StyledRect {
         opacity: (row.active || rowHover.hovered || last) ? 0 : 1
 
         Behavior on opacity {
-            enabled: Theme.currentAnimationSpeed !== SettingsData.AnimationSpeed.None
+            enabled: !Theme.reduceMotion
             NumberAnimation {
                 duration: Theme.shortDuration
                 easing.type: Theme.standardEasing

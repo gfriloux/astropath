@@ -1,11 +1,11 @@
 // Left rail: saved searches (smart folders). Clickable labels; selecting one changes the
-// service's current query. Scrollable (DankListView): when the categories overflow the
+// service's current query. Scrollable (DListView): when the categories overflow the
 // rail's height, wheel + scrollbar behave like the mail list.
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 
-DankListView {
+DListView {
     id: rail
 
     property var notmuch: null

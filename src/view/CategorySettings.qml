@@ -5,7 +5,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 import "../query/queries.js" as Queries
 import "../model/threads.js" as Model
 import "../model/overrides.js" as Ov
@@ -126,7 +126,7 @@ Column {
                 color: Theme.surfaceText
                 elide: Text.ElideRight
             }
-            DankTextField {
+            DTextField {
                 width: 120
                 anchors.verticalCenter: parent.verticalCenter
                 text: (tagRow.ov && tagRow.ov.label) ? tagRow.ov.label : ""
@@ -164,7 +164,7 @@ Column {
                 }
             }
 
-            DankIcon {
+            DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: tagRow.hidden ? "visibility_off" : "visibility"
                 size: Theme.fontSizeMedium
@@ -226,7 +226,7 @@ Column {
                 color: Theme.surfaceVariantText
                 elide: Text.ElideRight
             }
-            DankIcon {
+            DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: "delete"
                 size: Theme.fontSizeMedium
@@ -247,17 +247,17 @@ Column {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankTextField {
+        DTextField {
             id: labelField
             width: 110
             placeholderText: "Libellé"
         }
-        DankTextField {
+        DTextField {
             id: queryField
             width: 180
             placeholderText: "tag:a and tag:b"
         }
-        DankButton {
+        DButton {
             text: "Add"
             onClicked: {
                 const l = labelField.text.trim();

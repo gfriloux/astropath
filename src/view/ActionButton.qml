@@ -1,9 +1,9 @@
 // Small action button (icon) for a thread's inline action row.
 // Built on StateLayer (DMS): ripple + hover/press state layer + tooltip, all of which
-// already honor AnimationSpeed.None and the enableRippleEffects setting.
+// already honor reduced motion and the enableRippleEffects setting.
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 
 StyledRect {
     id: btn
@@ -19,7 +19,7 @@ StyledRect {
     radius: Theme.cornerRadius
     color: Theme.surfaceContainerHigh
 
-    DankIcon {
+    DIcon {
         anchors.centerIn: parent
         name: btn.icon
         size: Theme.fontSizeMedium

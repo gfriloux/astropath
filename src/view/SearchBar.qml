@@ -2,9 +2,9 @@
 // Empty → back to the unread query. Independent from the rail (typing overrides the selection).
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 
-DankTextField {
+DTextField {
     id: field
 
     property var notmuch: null

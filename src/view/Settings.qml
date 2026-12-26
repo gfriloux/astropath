@@ -4,7 +4,7 @@
 // config only carries the AMENDMENTS (hide/rename/recolor + composed searches).
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 PluginSettings {

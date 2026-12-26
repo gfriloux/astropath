@@ -33,7 +33,9 @@ Pre-commit hooks: `pre-commit install`. `just run` links the plugin into the DMS
 ### Testing the in-progress version in an isolated bar
 
 `just run` shares your daily DMS. To iterate **without** touching the installed instance
-(via the home-manager module), `just dev-bar` starts a **second, isolated DMS instance**:
+(via the home-manager module), `just dev-bar` starts an **isolated DMS instance**. DMS 2.2 runs one instance per session,
+so stop the daily one first (`systemctl --user stop dms.service`, and `start` it again
+afterwards):
 
 ```bash
 just dev-bar                       # from the dev shell
@@ -51,10 +53,11 @@ it once (other screen/edge), which persists in its config.
 
 ## Installation
 
-astropath is a **DankMaterialShell plugin**, and needs **DMS ≥ 1.5.0**. That floor is the
-`startupCheck` mechanism, which is how the plugin reports an unusable `notmuch` when you
-enable it rather than failing obscurely later; it landed in DMS 1.5.0. `plugin.json`
-declares the requirement as `requires_dms`, so DMS enforces it for you.
+astropath is a **DankMaterialShell plugin**, and needs **DMS ≥ 2.2.0**. That floor is
+`Theme.reduceMotion`, the motion setting the widget follows for its fades and its pulsing
+unread dot; it landed in DMS 2.2.0, replacing the animation-speed enum older versions of
+the widget read. `plugin.json` declares the requirement as `requires_dms`: DMS flags an
+unmet floor in *Settings → Plugins*, but (as of 2.2.1) does not refuse to load the plugin.
 
 Via the home-manager module:
 
@@ -66,7 +69,7 @@ imports = [ inputs.astropath.homeModules.default ];
 programs.astropath.enable = true;
 ```
 
-The module installs the plugin into `~/.config/DankMaterialShell/plugins/Astropath/`;
+The module installs the plugin into `~/.config/dms/plugins/Astropath/`;
 you still have to **enable it in DMS** (Settings → Plugins → Astropath) and configure the
 reading client and smart folders in its settings.
 

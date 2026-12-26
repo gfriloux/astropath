@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # astropath-dev — starts an *isolated* DankMaterialShell instance that loads ONLY the
 # astropath plugin from the current worktree. Meant to test the in-progress version
-# without touching the daily DMS (which the home-manager module manages).
+# without touching the daily DMS's config (which the home-manager module manages).
+# DMS 2.2 refuses a second instance on the same session: stop the daily one first.
 #
 # Isolation: dedicated XDG_CONFIG_HOME + XDG_CACHE_HOME → settings, plugin folder and
 # qmlcache separate from the daily instance. The plugin symlinks (live) to the worktree's
@@ -33,7 +34,7 @@ export XDG_CONFIG_HOME="$root/config"
 export XDG_CACHE_HOME="$root/cache"
 export XDG_STATE_HOME="$root/state"
 
-plugindir="$XDG_CONFIG_HOME/DankMaterialShell/plugins/Astropath"
+plugindir="$XDG_CONFIG_HOME/dms/plugins/Astropath"
 mkdir -p "$plugindir"
 
 # plugin.json derived from the worktree: only the name changes, the id stays "astropath".
@@ -49,6 +50,8 @@ echo "  → enable 'Astropath (dev)' in THIS instance (Settings → Plugins)."
 echo "  → on first launch the bar may overlap the top bar: move it once"
 echo "    (other screen/edge) in the dev instance's settings, it persists."
 echo "  (Ctrl-C to stop the dev instance.)"
+echo "  DMS 2.2 runs one instance per session: if this one refuses to start,"
+echo "    systemctl --user stop dms.service   (start it again afterwards)"
 
 # `dms run` = `qs -c dms`: without the `run` subcommand, dms only prints its usage.
 exec dms run "$@"

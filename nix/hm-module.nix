@@ -20,8 +20,8 @@ in {
     lib.mkEnableOption "astropath — notmuch mail widget for DankMaterialShell";
 
   config = lib.mkIf cfg.enable {
-    # DMS discovers the plugin in ~/.config/DankMaterialShell/plugins/.
-    xdg.configFile."DankMaterialShell/plugins/Astropath".source = plugin;
+    # DMS discovers the plugin in ~/.config/dms/plugins/.
+    xdg.configFile."dms/plugins/Astropath".source = plugin;
 
     # notmuch is required at runtime (the widget executes it).
     home.packages = [pkgs.notmuch];

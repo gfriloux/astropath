@@ -2,7 +2,7 @@
 // Notmuch service; clicking opens the cockpit popout. Theme and components inherited from DMS.
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 PluginComponent {
@@ -54,7 +54,7 @@ PluginComponent {
             implicitWidth: mailIcon.implicitWidth + Theme.spacingXS
             implicitHeight: mailIcon.implicitHeight
 
-            DankIcon {
+            DIcon {
                 id: mailIcon
                 anchors.centerIn: parent
                 name: "mail"
@@ -63,7 +63,7 @@ PluginComponent {
                 color: root.unreadCount > 0 ? Theme.primary : Theme.surfaceTextMedium
             }
 
-            // Ring pulsing while there are unread threads (disabled when animations = None).
+            // Ring pulsing while there are unread threads (disabled under reduced motion).
             Rectangle {
                 id: pulseRing
                 anchors.centerIn: badge
@@ -72,7 +72,7 @@ PluginComponent {
                 radius: height / 2
                 color: Theme.error
                 z: -1
-                visible: root.unreadCount > 0 && Theme.currentAnimationSpeed !== SettingsData.AnimationSpeed.None
+                visible: root.unreadCount > 0 && !Theme.reduceMotion
 
                 ParallelAnimation {
                     running: pulseRing.visible

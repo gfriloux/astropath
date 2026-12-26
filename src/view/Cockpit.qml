@@ -2,7 +2,7 @@
 // Receives the Notmuch service as a property (data → view; the QML never calls notmuch itself).
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import "../model/format.js" as Format
 
@@ -67,7 +67,7 @@ PopoutComponent {
                 radius: Theme.cornerRadius
                 color: refreshArea.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh
 
-                DankIcon {
+                DIcon {
                     anchors.centerIn: parent
                     name: "refresh"
                     size: Theme.fontSizeLarge
@@ -94,7 +94,7 @@ PopoutComponent {
         }
 
         // Thread list for the current query. Keyboard navigation j/k/⏎/e/#.
-        DankListView {
+        DListView {
             id: list
             anchors.top: topbar.bottom
             anchors.bottom: footer.top
