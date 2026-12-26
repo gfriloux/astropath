@@ -3,6 +3,21 @@
 All notable changes to astropath are documented here.
 Releases follow [Semantic Versioning](https://semver.org/).
 
+## [0.9.1] — 2026-12-26
+
+### Bug Fixes
+
+- **nix**: install the plugin under dms/plugins, where DMS 2.x reads it ([`b231143`](https://github.com/gfriloux/astropath/commit/b231143e9e5fd3edc070470423f1cce154d7bc7d))
+- **view**: follow Theme.reduceMotion, the DMS 2.2 motion setting ([`43a64b0`](https://github.com/gfriloux/astropath/commit/43a64b0685fb9e5d70f59b6e7fedde4e4382f75c))
+
+### Documentation
+
+- design and plan for the DMS 2.2 catch-up ([`d7cb978`](https://github.com/gfriloux/astropath/commit/d7cb97861c4ad518809376dacd32fe52c15c72ee))
+- say what DMS 2.2 really does with the floor and the dev bar ([`495e658`](https://github.com/gfriloux/astropath/commit/495e6582e91e18715a4e2723bfba11c2b7ca5c05))
+
+### Refactoring
+
+- **view**: use the D* widgets from qs.DCommon.Widgets ([`54ab84a`](https://github.com/gfriloux/astropath/commit/54ab84a269411a27f12081f0b9d12abb8cfd6d21))
 ## [0.9.0] — 2026-10-18
 
 ### Bug Fixes
