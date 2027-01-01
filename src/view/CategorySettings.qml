@@ -2,6 +2,12 @@
 // The rail's categories derive from notmuch tags (see DESIGN inv. 3). Here we list the
 // database's tags (state tags excluded) with hide/rename/recolor → persisted into
 // pluginData.tagOverrides; and the COMPOSED searches (multi-tag) → pluginData.customSearches.
+//
+// `ComponentBehavior: Bound`: every delegate in this file already declares its model roles
+// as `required property`, so the pragma changes nothing for them — it only makes the
+// capture of the outer ids from inside the delegates explicit.
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell.Io
 import qs.Common
@@ -30,7 +36,11 @@ Column {
     function findSettings() {
         let it = parent;
         while (it) {
+            // Duck-typed on purpose: the enclosing PluginSettings is found by what it can
+            // do, so qmllint, which only sees an Item here, cannot know these two members.
+            // qmllint disable missing-property
             if (it.saveValue !== undefined && it.loadValue !== undefined)
+                // qmllint enable missing-property
                 return it;
             it = it.parent;
         }

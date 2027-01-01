@@ -1,5 +1,12 @@
 // astropath bar widget (DankMaterialShell plugin). Mail icon + unread badge, backed by the
 // Notmuch service; clicking opens the cockpit popout. Theme and components inherited from DMS.
+//
+// `ComponentBehavior: Bound`: the two Components below (bar pill, popout) are instantiated
+// by DMS, not by us, so they cannot be given `required property` values. The pragma
+// captures the enclosing component's ids (`root`, `notmuchSvc`) instead of resolving them
+// dynamically. There is no model delegate in this file, so it changes nothing else.
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import qs.Common
 import qs.DCommon.Widgets

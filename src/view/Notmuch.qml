@@ -256,8 +256,8 @@ QtObject {
         root._snippetFlight = r.flight;
         if (r.completedKey) {
             try {
-                var detail = Model.parseShow(JSON.parse(root._snippetText));
-                var m = Object.assign({}, root.snippets);
+                const detail = Model.parseShow(JSON.parse(root._snippetText));
+                const m = Object.assign({}, root.snippets);
                 m[r.completedKey] = detail.snippet;
                 root.snippets = m;
             } catch (e) {

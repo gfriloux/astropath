@@ -28,19 +28,19 @@ QtObject {
             return;
         var cb = root._done;
         root._done = null;
-        timeout.running = false;
+        timeoutTimer.running = false;
         cb(error);
     }
 
     function check(done) {
         root._done = done;
         root._stderr = "";
-        timeout.running = true;
-        probe.running = true;
+        timeoutTimer.running = true;
+        probeProc.running = true;
     }
 
     property Timer timeout: Timer {
-        id: timeout
+        id: timeoutTimer
         interval: root.timeoutMs
         repeat: false
         onTriggered: root._answer({
@@ -50,7 +50,7 @@ QtObject {
     }
 
     property Process probe: Process {
-        id: probe
+        id: probeProc
         command: ["notmuch"].concat(Queries.count("*", "threads"))
         running: false
 
