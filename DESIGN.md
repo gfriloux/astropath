@@ -84,7 +84,11 @@ installed into `~/.config/dms/plugins/Astropath/`. It inherits DMS's theme
 
 - `query` → `src/query/queries.js`: notmuch argv builders (search/count/show/tag),
   pure functions. Executed by `src/view/Notmuch.qml` (quickshell `Process` +
-  `StdioCollector`). The search's sync status and the snippet request ordering are decided
+  `StdioCollector`). Every command is an argv array, never a shell line. The one shell
+  in the code is the reading client (`openThread`): the configured command is the user's
+  own shell line and goes through `sh -c`, but the `thread:<id>` query is handed over as
+  the positional parameter `"$1"`, never pasted into that line, and an id that is not
+  alphanumeric is refused. The search's sync status and the snippet request ordering are decided
   in `src/model/service.js`, not in the QML; the tag-mutation process still flags its own
   failures directly.
 - `model` → `src/model/threads.js` (`parseSearch`, `parseCount`, `savedSearches` with
