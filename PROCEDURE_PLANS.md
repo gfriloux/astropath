@@ -80,11 +80,34 @@ document **redefines** the gates — a list elsewhere (here, `CLAUDE.md`, `READM
 a convenience copy of the `Justfile`, never a second source.
 
 ```bash
-just fmt-check   # qmlformat — no unformatted file
-just lint        # qmllint — no warning tolerated
-just test        # notmuch goldens + Qt Quick Test
-just ci          # all three in a row
+just fmt-check      # qmlformat — no unformatted file
+just check-manifest # plugin.json against DMS's published schema (vendored)
+just test           # notmuch goldens + Qt Quick Test
+just lint           # qmllint — fails on any finding; needs DMS installed
+just ci             # all four
+just ci-hermetic    # all but lint: the subset CI can run (no DMS on a runner)
 ```
+
+> **`lint` needs DankMaterialShell installed, and fails on any finding.** `qmllint` cannot
+> resolve DMS's `qs.*` modules from an `-I` flag — DMS ships no `qmldir`, and Quickshell
+> synthesises the module metadata as it starts. So `scripts/qml-import-paths` has Quickshell
+> generate it (an empty `.qmlls.ini` in a cached copy of the DMS shell root, populated by a
+> short offscreen `quickshell` run) and feeds the result in. This is the method of the
+> sibling plugin noosphere. Consequences:
+>
+> - **Without `dms` on `PATH`, `just lint` fails** rather than linting a subset quietly. DMS
+>   is not pinned by the flake: the lint runs against the DMS the machine has installed.
+> - **`qmllint` exits 0 whatever it finds**, so the recipe judges its *output*: any
+>   `Warning:`/`Error:`/`Info:` line fails the gate, in every category `qmllint` enables by
+>   default. There is no baseline file and no filter in the recipe. An exception is a
+>   `// qmllint disable <category>` comment at the line it covers, with the reason beside it
+>   (one today: the duck-typed parent walk in `CategorySettings.qml`).
+> - **It starts Quickshell** when its cache (`~/.cache/astropath/qml-lint`) is cold or the
+>   VFS under `XDG_RUNTIME_DIR` is gone. An agent working on a desktop in use runs it in a
+>   sandbox with a private `XDG_RUNTIME_DIR`, no session bus and no network.
+> - **CI does not run this leg** — a runner has no DMS — and says so in its own output. A
+>   green CI run proves `fmt-check`, the manifest check and `test`, and nothing about QML.
+>   The QML gate lives on the developer's machine and in `pre-commit`.
 
 Every plan opens by running `just ci` on an up-to-date `main` and recording the result:
 never assume the tree is clean.

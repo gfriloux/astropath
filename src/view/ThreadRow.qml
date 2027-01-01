@@ -1,6 +1,12 @@
 // One thread row in the cockpit list. DListView delegate: `modelData` = a Thread object
 // (parseSearch). Monogram avatar, read/unread distinction, tag chips (categories), flag,
 // time/counter in mono, keyboard highlight, action bar revealed BELOW.
+//
+// `ComponentBehavior: Bound`: every delegate in this file already declares its model roles
+// as `required property`, so the pragma changes nothing for them — it only makes the
+// capture of the outer ids from inside the delegates explicit.
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import qs.Common
 import qs.DCommon.Widgets

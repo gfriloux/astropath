@@ -23,11 +23,11 @@ StyledRect {
         anchors.centerIn: parent
         name: btn.icon
         size: Theme.fontSizeMedium
-        color: state.containsMouse ? btn.hoverColor : Theme.surfaceText
+        color: stateLayer.containsMouse ? btn.hoverColor : Theme.surfaceText
     }
 
     StateLayer {
-        id: state
+        id: stateLayer
         stateColor: btn.hoverColor
         cornerRadius: btn.radius
         tooltipText: btn.tooltip

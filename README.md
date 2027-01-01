@@ -23,7 +23,7 @@ The project uses a Nix dev shell (Quickshell, notmuch, qmllint/qmlformat, just):
 ```bash
 nix develop
 just            # list targets
-just ci         # format + lint + test
+just ci         # format + manifest + test + lint (lint needs DMS installed)
 just run        # launch the widget for manual testing
 ```
 
@@ -76,7 +76,7 @@ reading client and smart folders in its settings.
 ## Code structure
 
 - `plugin.json` — DMS plugin manifest (widget type, permissions, icon, DMS floor,
-  activation gate). Checked against DMS's published schema by `just lint`.
+  activation gate). Checked against DMS's published schema by `just check-manifest`.
 - `src/query/` — notmuch command construction (argv), pure JS.
 - `src/model/` — `notmuch` JSON → model transforms (`parseSearch`/`parseCount`/
   `savedSearches`/`parseShow`) + `format.js` + `overrides.js` (settings algebra) +

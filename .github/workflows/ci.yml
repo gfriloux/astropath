@@ -17,9 +17,17 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
-      # Same quality gate as `just ci` locally and as the pre-commit hooks.
-      - name: just ci
-        run: nix develop --command just ci
+      - name: What this run does not check
+        run: |
+          echo "::notice title=QML not linted here::DankMaterialShell is not available on a"\
+               "GitHub runner, and qmllint cannot resolve its qs.* modules without it, so the"\
+               "QML lint does not run in CI. It runs locally and in pre-commit, where DMS is"\
+               "installed — see PROCEDURE_PLANS.md section 4. A green run here proves"\
+               "fmt-check, the manifest check and the tests, and nothing about QML."
+
+      # The Justfile is the authority: `ci-hermetic` is `just ci` minus `lint`.
+      - name: just ci-hermetic (fmt-check + check-manifest + test)
+        run: nix develop --command just ci-hermetic
 
       - name: nix flake check
         run: nix flake check

@@ -51,16 +51,20 @@ For non-interactive commands: `nix develop --command just ci`.
 ## Commands
 
 ```bash
-just ci          # full gate: fmt-check + lint + test
-just fmt         # qmlformat -i (formats in place)
-just fmt-check   # checks formatting, fails if non-conforming
-just lint        # qmllint, no warning tolerated
-just test        # notmuch goldens + Qt Quick Test
-just run         # runs the widget in Quickshell (manual testing)
-just bless       # regenerates the goldens (review the diff)
+just ci              # full gate: fmt-check + check-manifest + test + lint
+just ci-hermetic     # the same minus lint: what CI runs (no DMS on a runner)
+just fmt             # qmlformat -i (formats in place)
+just fmt-check       # checks formatting, fails if non-conforming
+just check-manifest  # plugin.json against DMS's published schema (vendored)
+just lint            # qmllint with imports resolved; fails on any finding; needs DMS installed
+just test            # notmuch goldens + Qt Quick Test
+just run             # runs the widget in Quickshell (manual testing)
+just bless           # regenerates the goldens (review the diff)
 ```
 
 The `Justfile` is the **only** definition of the gates; pre-commit and CI call it.
+`just lint` starts Quickshell briefly and needs `dms` on `PATH`: CI cannot run it, so the
+QML lint is a local and pre-commit gate only (PROCEDURE_PLANS.md §4).
 
 ## Guardrails (what does not change)
 
