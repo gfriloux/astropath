@@ -215,12 +215,19 @@ QtObject {
         });
     }
 
-    // Opens a thread in the configured reading client (the thread:<id> query is appended).
+    // Opens a thread in the configured reading client, which receives the thread:<id>
+    // query as its last argument. Queries.openThread explains the one `sh -c` of the code.
     function open(id) {
-        if (root.readerCommand && root.readerCommand.length > 0)
-            Quickshell.execDetached(["sh", "-c", root.readerCommand + " thread:" + id]);
-        else
+        if (!root.readerCommand || root.readerCommand.trim().length === 0) {
             console.warn("astropath: no reader command configured (settings)");
+            return;
+        }
+        var argv = Queries.openThread(root.readerCommand, id);
+        if (argv === null) {
+            console.warn("astropath: refusing to open a thread whose id is not alphanumeric");
+            return;
+        }
+        Quickshell.execDetached(argv);
     }
 
     // Lazy snippets: fetched through notmuch show for the current item only

@@ -3,6 +3,8 @@
 // Argument (argv) construction for notmuch commands. Pure, testable functions.
 // We return an argument array — never a shell line: the query (which may contain
 // spaces) stays as ONE element, so there is no splitting and no shell injection.
+// One exception, openThread(): the reading client is a shell line the user typed in the
+// settings, so it does go through `sh -c` — but no data is ever pasted into that line.
 
 // Unread threads in the inbox (see DESIGN.md: tag-only).
 var UNREAD_QUERY = "tag:inbox and tag:unread";
@@ -51,4 +53,22 @@ function tagThread(threadId, ops) {
     args.push("--");
     args.push("thread:" + threadId);
     return args;
+}
+
+// A notmuch thread id as astropath accepts it: plain alphanumeric (notmuch emits 16 hex
+// digits). Anything else is refused before it gets near a command.
+var THREAD_ID = /^[A-Za-z0-9]+$/;
+
+// Reading client on 'thread:<id>' → argv for a detached launch, or null when there is
+// nothing safe to run (no reader configured, or an id that is not a thread id).
+// readerCommand is the user's own shell line (a command and its flags, e.g.
+// "foot -e alot search"): `sh -c` parses it, and only it. The query is not concatenated
+// into that line; it is the positional parameter "$1", a separate argv element the shell
+// never parses, and the reader receives it as its last argument. The second "sh" is $0.
+function openThread(readerCommand, threadId) {
+    if (typeof readerCommand !== "string" || readerCommand.trim().length === 0)
+        return null;
+    if (typeof threadId !== "string" || !THREAD_ID.test(threadId))
+        return null;
+    return ["sh", "-c", readerCommand + ' "$1"', "sh", "thread:" + threadId];
 }
